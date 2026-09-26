@@ -41,3 +41,4 @@ application-*.yml
 !application-example.properties
 !application-example.yaml
 !application-example.yml
+.env
