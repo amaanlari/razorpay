@@ -5,10 +5,10 @@ public sealed interface PaymentProcessorResponse permits
         PaymentProcessorResponse.Success,
         PaymentProcessorResponse.Failure {
 
-    record Pending(String processorRef) implements PaymentProcessorResponse {}
+    record Pending(String processorReference) implements PaymentProcessorResponse {}
 
-    record Success(String processorRef, String bankRef) implements PaymentProcessorResponse {}
+    record Success(String processorReference, String bankReference) implements PaymentProcessorResponse {}
 
-    record Failure(String processorRef) implements PaymentProcessorResponse {}
+    record Failure(String errorCode, String errorDescription) implements PaymentProcessorResponse {}
 
 }

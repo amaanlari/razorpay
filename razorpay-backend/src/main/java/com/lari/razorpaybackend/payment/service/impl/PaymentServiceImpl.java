@@ -82,6 +82,12 @@ public class PaymentServiceImpl implements PaymentService {
                 payment.setErrorCode(failure.errorCode());
                 payment.setErrorDescription(failure.errorDescription());
             }
+            case PaymentResult.Success success -> {
+                log.info("Payment successful: {}", result);
+                payment.setStatus(PaymentStatus.CAPTURED);
+                payment.setProcessorReference(success.bankReference());
+                orderRecord.setStatus(OrderStatus.PAID);
+            }
         }
 
         paymentRepository.save(payment);
