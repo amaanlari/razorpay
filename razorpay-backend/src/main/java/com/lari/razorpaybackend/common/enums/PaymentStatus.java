@@ -5,7 +5,7 @@ package com.lari.razorpaybackend.common.enums;
  */
 public enum PaymentStatus {
     CREATED,
-    AUTHROZING,
+    AUTHORIZING,
     AUTHORIZED,
     CAPTURING,
     CAPTURED,
@@ -13,7 +13,7 @@ public enum PaymentStatus {
     REFUNDED,
     FAILED,
     CANCELLED,
-    PARTIAL_REFUNDED,
+    PARTIALLY_REFUNDED,
     SETTLED,
     AUTH_EXPIRED,
 }
