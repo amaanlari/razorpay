@@ -1,6 +1,7 @@
 package com.lari.razorpaybackend.payment.gateway;
 
 import java.util.Map;
+import java.util.UUID;
 
 import org.springframework.stereotype.Component;
 
@@ -22,5 +23,13 @@ public class PaymentGatewayRouter {
             throw new IllegalArgumentException("No payment adapter found for method: " + request.method());
         }
         return paymentAdapter.initiate(request);
+    }
+
+    public PaymentResult capture(PaymentMethod method, UUID paymentId) {
+        PaymentAdapter paymentAdapter = paymentAdapters.get(method);
+        if (paymentAdapter == null) {
+            throw new IllegalArgumentException("No payment adapter found for method: " + method);
+        }
+        return paymentAdapter.capture(paymentId);
     }
 }

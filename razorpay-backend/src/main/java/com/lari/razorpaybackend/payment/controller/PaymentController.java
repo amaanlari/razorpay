@@ -4,10 +4,7 @@ import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.lari.razorpaybackend.payment.dto.request.PaymentInitRequest;
 import com.lari.razorpaybackend.payment.dto.response.PaymentResponse;
@@ -28,5 +25,11 @@ public class PaymentController {
     public ResponseEntity<PaymentResponse> initiate(@RequestBody @Valid PaymentInitRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(paymentService.initiate(merchantId, request));
+    }
+
+    @PostMapping("/{paymentId}/capture")
+    public ResponseEntity<PaymentResponse> capture(@PathVariable UUID paymentId) {
+        PaymentResponse response = paymentService.capture(merchantId, paymentId);
+        return ResponseEntity.ok(response);
     }
 }
