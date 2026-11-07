@@ -21,8 +21,6 @@ public class UpiPaymentProcessor implements PaymentProcessor {
 
         String processorReference = "UPI_PROCESSOR_" + RandomizerUtil.randomBase64(16);
 
-        String redirectUrl = "https://bank.com/redirect?processorReference=" + processorReference;
-
-        return new PaymentProcessorResponse.Success(processorReference, redirectUrl);
+        return new PaymentProcessorResponse.Pending(processorReference);
     }
 }
