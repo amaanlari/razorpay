@@ -4,15 +4,17 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 import com.lari.razorpaybackend.common.entity.BaseEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.lari.razorpaybackend.common.enums.CardBrand;
+import jakarta.persistence.*;
+import lombok.*;
 
 @Entity
 @Table(name = "vault_card")
+@Builder
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class VaultCard extends BaseEntity {
 
     @Id
@@ -32,13 +34,14 @@ public class VaultCard extends BaseEntity {
     private byte[] encryptedDek; // Data Encryption Key for decrypting the PAN
 
     @Column(nullable = false)
-    private String brand; // Visa, Mastercard, Amex, etc.
+    @Enumerated(EnumType.STRING)
+    private CardBrand brand; // Visa, Mastercard, Amex, etc.
 
     @Column(nullable = false)
-    private String expiryMonth;
+    private Integer expiryMonth;
 
     @Column(nullable = false)
-    private String expiryYear;
+    private Integer expiryYear;
 
     @Column(nullable = false)
     private String cardHolderName;

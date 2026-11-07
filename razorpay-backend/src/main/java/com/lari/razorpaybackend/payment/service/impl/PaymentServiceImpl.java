@@ -87,10 +87,9 @@ public class PaymentServiceImpl implements PaymentService {
                 payment.setErrorDescription(failure.errorDescription());
             }
             case PaymentResult.Success success -> {
-                log.info("Payment successful: {}", result);
-                payment.setStatus(PaymentStatus.CAPTURED);
-                payment.setProcessorReference(success.bankReference());
-                orderRecord.setStatus(OrderStatus.PAID);
+                log.warn("Invalid state: Payment should not be successful at initiation stage. " +
+                        "PaymentId: {}, Result: {}", payment.getId(), result);
+                return null;
             }
         }
 
