@@ -17,12 +17,14 @@ import com.lari.razorpaybackend.payment.gateway.adapter.UpiPaymentAdapter;
 public class PaymentAdapterConfig {
 
     private final NetBankingAdapter netBankingAdapter;
+    private final UpiPaymentAdapter upiPaymentAdapter;
+    private final CardPaymentAdapter cardPaymentAdapter;
 
     @Bean
     public Map<PaymentMethod, PaymentAdapter> paymentAdapterMap() {
         return Map.of(
-                PaymentMethod.CARD, new CardPaymentAdapter(),
-                PaymentMethod.UPI, new UpiPaymentAdapter(),
+                PaymentMethod.CARD, cardPaymentAdapter,
+                PaymentMethod.UPI, upiPaymentAdapter,
                 PaymentMethod.NETBANKING, netBankingAdapter
         );
     }

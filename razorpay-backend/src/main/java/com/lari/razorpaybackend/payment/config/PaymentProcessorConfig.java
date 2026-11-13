@@ -2,6 +2,7 @@ package com.lari.razorpaybackend.payment.config;
 
 import java.util.Map;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -12,14 +13,19 @@ import com.lari.razorpaybackend.payment.processor.strategy.NetBankingPaymentProc
 import com.lari.razorpaybackend.payment.processor.strategy.UpiPaymentProcessor;
 
 @Configuration
+@RequiredArgsConstructor
 public class PaymentProcessorConfig {
+
+    private final CardPaymentProcessor cardPaymentProcessor;
+    private final UpiPaymentProcessor upiPaymentProcessor;
+    private final NetBankingPaymentProcessor netBankingPaymentProcessor;
 
     @Bean
     public Map<PaymentMethod, PaymentProcessor> paymentProcessorMap() {
         return Map.of(
-                PaymentMethod.CARD, new CardPaymentProcessor(),
-                PaymentMethod.UPI, new UpiPaymentProcessor(),
-                PaymentMethod.NETBANKING, new NetBankingPaymentProcessor()
+                PaymentMethod.CARD, cardPaymentProcessor,
+                PaymentMethod.UPI, upiPaymentProcessor,
+                PaymentMethod.NETBANKING, netBankingPaymentProcessor
         );
     }
 }
