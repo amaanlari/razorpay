@@ -1,5 +1,6 @@
 package com.lari.razorpaybackend.vault.entity;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 import com.lari.razorpaybackend.common.entity.BaseEntity;
@@ -39,4 +40,5 @@ public class CardToken extends BaseEntity {
     @Column(nullable = false)
     private UUID merchant;
 
+    private LocalDateTime revokedAt;
 }
