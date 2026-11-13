@@ -77,6 +77,7 @@ public class PaymentServiceImpl implements PaymentService {
                 request.method(),
                 request.methodDetails());
 
+        paymentTransitionService.apply(payment, PaymentEvent.AUTHORIZE_ATTEMPT);
         PaymentResult result = paymentGatewayRouter.initiate(paymentRequest);
         switch (result) {
             case PaymentResult.Pending pending -> payment.setProcessorReference(pending.registrationRef());
@@ -130,5 +131,57 @@ public class PaymentServiceImpl implements PaymentService {
         // TODO: Publish an event via Kafka to notify other services about the payment capture
 
         return paymentMapper.toResponse(payment);
+    }
+
+    @Override
+    public void resolveAuthorization(UUID paymentId, boolean approve, String bankRef, String errorCode, String errorDescription) {
+        Payment payment = paymentRepository.findById(paymentId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        ErrorCode.NOT_FOUND,
+                        ResourceName.PAYMENT,
+                        "paymentId",
+                        paymentId.toString()));
+
+        if (payment.getStatus() != PaymentStatus.AUTHORIZING) {
+            log.warn("Payment is not in AUTHORIZING state, paymentId: {}, currentStatus: {}",
+                    paymentId, payment.getStatus());
+            return;
+        }
+
+        OrderRecord orderRecord = payment.getOrder();
+
+        if (approve) {
+            paymentTransitionService.apply(payment, PaymentEvent.AUTHORIZE_SUCCESS);
+            payment.setBankReference(bankRef);
+            payment.setAuthorizedAt(LocalDateTime.now());
+            log.info("Payment authorized successfully, paymentId: {}", paymentId);
+
+            // Auto capture the payment after successful authorization
+            paymentTransitionService.apply(payment, PaymentEvent.CAPTURE_REQUEST);
+            PaymentResult paymentResult = paymentGatewayRouter.capture(payment.getMethod(), paymentId);
+
+            if (paymentResult instanceof PaymentResult.Success) {
+                paymentTransitionService.apply(payment, PaymentEvent.CAPTURE_SUCCESS);
+                payment.setCapturedAt(LocalDateTime.now());
+                log.info("Payment captured after authorization, paymentId: {}", paymentId);
+            } else if (paymentResult instanceof PaymentResult.Failure(String code, String description)) {
+                paymentTransitionService.apply(payment, PaymentEvent.CAPTURE_FAIL);
+                payment.setErrorCode(code);
+                payment.setErrorDescription(description);
+                log.error("Payment capture failed after authorization, paymentId: {}, errorCode: {}, errorDescription: {}",
+                        paymentId, code, description);
+            }
+        } else {
+            paymentTransitionService.apply(payment, PaymentEvent.AUTHORIZE_FAIL);
+            payment.setErrorCode(errorCode);
+            payment.setErrorDescription(errorDescription);
+            log.error("Payment authorization failed, paymentId: {}, errorCode: {}, errorDescription: {}",
+                    paymentId, errorCode, errorDescription);
+        }
+
+        paymentRepository.save(payment);
+        orderRepository.save(orderRecord);
+
+        // TODO: Publish an outbox event via Kafka to notify other services about the payment authorization resolution
     }
 }

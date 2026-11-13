@@ -4,17 +4,77 @@
         {
             "name": "database.password",
             "type": "java.lang.String",
-            "description": "Database password for the application"
+            "description": "Database password for the application."
         },
         {
             "name": "database.username",
             "type": "java.lang.String",
-            "description": "Database username for the application"
-        },
+            "description": "Database username for the application."
+        },vault.master-key
         {
             "name": "database.url",
             "type": "java.lang.String",
-            "description": "Database URL for the application"
+            "description": "Database URL for the application."
+        },
+        {
+            "name": "payment.simulator.poll-interval-ms",
+            "type": "java.lang.Long",
+            "description": "Poll interval for the payment simulator in milliseconds."
+        },
+        {
+            "name": "payment.simulator.chaos-mode",
+            "type": "java.lang.String",
+            "description": "Chaos mode configuration for the payment simulator. Controls artificial failure scenarios such as timeouts, random failures, and high latency."
+        },
+        {
+            "name": "payment.simulator.method.CARD.min-delay-seconds",
+            "type": "java.lang.Integer",
+            "description": "Minimum processing delay in seconds for CARD payments."
+        },
+        {
+            "name": "payment.simulator.method.CARD.max-delay-seconds",
+            "type": "java.lang.Integer",
+            "description": "Maximum processing delay in seconds for CARD payments."
+        },
+        {
+            "name": "payment.simulator.method.CARD.success-rate",
+            "type": "java.lang.Integer",
+            "description": "Probability of successful CARD payments, expressed as a percentage between 0 and 100."
+        },
+        {
+            "name": "payment.simulator.method.UPI.min-delay-seconds",
+            "type": "java.lang.Integer",
+            "description": "Minimum processing delay in seconds for UPI payments."
+        },
+        {
+            "name": "payment.simulator.method.UPI.max-delay-seconds",
+            "type": "java.lang.Integer",
+            "description": "Maximum processing delay in seconds for UPI payments."
+        },
+        {
+            "name": "payment.simulator.method.UPI.success-rate",
+            "type": "java.lang.Integer",
+            "description": "Probability of successful UPI payments, expressed as a percentage between 0 and 100."
+        },
+        {
+            "name": "payment.simulator.method.NET_BANKING.min-delay-seconds",
+            "type": "java.lang.Integer",
+            "description": "Minimum processing delay in seconds for NET_BANKING payments."
+        },
+        {
+            "name": "payment.simulator.method.NET_BANKING.max-delay-seconds",
+            "type": "java.lang.Integer",
+            "description": "Maximum processing delay in seconds for NET_BANKING payments."
+        },
+        {
+            "name": "payment.simulator.method.NET_BANKING.success-rate",
+            "type": "java.lang.Integer",
+            "description": "Probability of successful NET_BANKING payments, expressed as a percentage between 0 and 100."
+        },
+        {
+            "name": "vault.master-key",
+            "type": "java.lang.String",
+            "description": "Master key for the vault service, used for encrypting and decrypting sensitive data."
         }
     ]
 }
