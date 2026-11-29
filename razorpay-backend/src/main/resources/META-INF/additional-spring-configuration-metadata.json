@@ -10,7 +10,7 @@
             "name": "database.username",
             "type": "java.lang.String",
             "description": "Database username for the application."
-        },vault.master-key
+        },
         {
             "name": "database.url",
             "type": "java.lang.String",
@@ -75,6 +75,11 @@
             "name": "vault.master-key",
             "type": "java.lang.String",
             "description": "Master key for the vault service, used for encrypting and decrypting sensitive data."
+        },
+        {
+            "name": "jwt.secret-key",
+            "type": "java.lang.String",
+            "description": "Secret key used for signing and verifying JWT tokens."
         }
     ]
 }
