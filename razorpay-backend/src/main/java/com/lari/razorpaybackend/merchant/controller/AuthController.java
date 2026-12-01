@@ -1,5 +1,7 @@
 package com.lari.razorpaybackend.merchant.controller;
 
+import com.lari.razorpaybackend.merchant.dto.LoginRequest;
+import com.lari.razorpaybackend.merchant.dto.LoginResponse;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -30,4 +32,10 @@ public class AuthController {
         );
     }
 
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> login(@RequestBody @Valid LoginRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(
+                authService.login(request)
+        );
+    }
 }

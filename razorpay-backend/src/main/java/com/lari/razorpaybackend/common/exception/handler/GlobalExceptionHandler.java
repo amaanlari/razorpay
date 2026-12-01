@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -55,9 +56,9 @@ public class GlobalExceptionHandler {
         List<ErrorResponse.FieldError> fieldErrors = ex.getBindingResult()
                 .getFieldErrors()
                 .stream()
-                .map(error -> new ErrorResponse.FieldError(
-                        error.getField(),
-                        error.getDefaultMessage()
+                .map(fieldError -> new ErrorResponse.FieldError(
+                        fieldError.getField(),
+                        fieldError.getDefaultMessage()
                 ))
                 .toList();
 
@@ -66,6 +67,18 @@ public class GlobalExceptionHandler {
                         "VALIDATION_ERROR",
                         "One or more fields have invalid values.",
                         fieldErrors
+                )
+        );
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ErrorResponse> handleBadCredentials(
+            BadCredentialsException ex) {
+
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
+                ErrorResponse.of(
+                        ErrorCode.INVALID_CREDENTIALS.getCode(),
+                        ErrorCode.INVALID_CREDENTIALS.getDescription()
                 )
         );
     }
