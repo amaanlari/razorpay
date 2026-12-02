@@ -2,6 +2,7 @@ package com.lari.razorpaybackend.payment.controller;
 
 import java.util.UUID;
 
+import com.lari.razorpaybackend.merchant.security.MerchantContext;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,17 +20,17 @@ import lombok.RequiredArgsConstructor;
 public class PaymentController {
 
     private final PaymentService paymentService;
-    UUID merchantId = UUID.fromString("4781c3a4-6e41-41a6-b825-e4788c95b5a6"); // TODO: Replace with actual merchant ID
+    private final MerchantContext merchantContext;
 
     @PostMapping
     public ResponseEntity<PaymentResponse> initiate(@RequestBody @Valid PaymentInitRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(paymentService.initiate(merchantId, request));
+                .body(paymentService.initiate(merchantContext.getMerchantId(), request));
     }
 
     @PostMapping("/{paymentId}/capture")
     public ResponseEntity<PaymentResponse> capture(@PathVariable UUID paymentId) {
-        PaymentResponse response = paymentService.capture(merchantId, paymentId);
+        PaymentResponse response = paymentService.capture(merchantContext.getMerchantId(), paymentId);
         return ResponseEntity.ok(response);
     }
 }
