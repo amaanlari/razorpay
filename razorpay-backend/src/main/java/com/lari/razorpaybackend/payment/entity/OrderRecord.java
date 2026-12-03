@@ -40,6 +40,7 @@ public class OrderRecord extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(length = 20, nullable = false)
+    @Builder.Default
     private OrderStatus status = OrderStatus.CREATED;
 
     @Column(nullable = false)
